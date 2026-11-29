@@ -214,7 +214,11 @@ a.sb-group-label.active {
   margin-bottom: 48px;
   margin-top: 8px;
   padding-bottom: 12px;
-  
+
+}
+.about-body .about-statement-heading {
+  margin-top: 64px;
+  margin-bottom: 24px;
 }
 
 /* ── About ── */
