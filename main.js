@@ -65,12 +65,19 @@ document.querySelectorAll(
 
 
 // ── Menu toggle ──────────────────────────────
+function setMenu(open) {
+  document.getElementById('mobileNav').classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+  const btn = document.querySelector('.menu-btn');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
 function toggleMenu() {
-  document.getElementById('mobileNav').classList.toggle('open');
+  setMenu(!document.getElementById('mobileNav').classList.contains('open'));
 }
-function closeMenu() {
-  document.getElementById('mobileNav').classList.remove('open');
-}
+function closeMenu() { setMenu(false); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+window.addEventListener('hashchange', closeMenu);
+window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu(); });
 
 
 
@@ -110,7 +117,8 @@ const T = {
   'nav-about':           { en: 'Bio',     zh: '简介' },
   'nav-cv':              { en: 'CV',      zh: '履历' },
   'nav-contact':         { en: 'Contact', zh: '联系方式' },
-  'menu-btn':            { en: 'Projets', zh: '作品' },
+  'menu-btn':            { en: 'Menu', zh: '菜单' },
+  'menu-close':          { en: 'Close', zh: '关闭' },
 
   'meta-sound-of-reasoning': { en: '2026 · Generative Audiovisual, Fixed Media (work in progress) · Collaboration with Johns Hopkins University<br>Collaborators: Ruiqi Zhang, Wenxuan Li, Yanyan Li, Shanshan Zhu, Zongwei Zhou',
                           zh: '2026 · 生成式音像，固定媒介（创作中项目）· 与约翰霍普金斯大学合作<br>合作者：Ruiqi Zhang、Wenxuan Li、Yanyan Li、Shanshan Zhu、Zongwei Zhou' },
